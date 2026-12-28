@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check that the tag matches the toc
-        run: grep -qx "## Version: ${GITHUB_REF_NAME#v}" <(tr -d '\r' < MageFocusMagic.toc)
+        run: |
+          grep -qx "## Version: ${GITHUB_REF_NAME#v}" <(tr -d '\r' < MageFocusMagic.toc)
       - name: Build the zip
         run: |
           mkdir -p dist/MageFocusMagic
